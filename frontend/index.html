@@ -1,39 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Autonomous Debugging Agent</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
   <header>
     <div class="logo">🤖 DebugAgent</div>
-    <span class="badge">Powered by Llama 3.1</span>
+    <div class="header-right">
+      <span class="badge" id="status-badge">Idle</span>
+      <span class="badge badge-model">Llama 3.1 · LangGraph</span>
+    </div>
   </header>
 
   <main>
+
     <!-- Input Panel -->
     <section class="panel input-panel">
       <div class="panel-header">
-        <h2>📝 Paste Your Code</h2>
+        <h2>📝 Code</h2>
         <select id="language-select">
           <option value="python">Python</option>
-          <option value="javascript">JavaScript (coming soon)</option>
+          <option value="javascript">JavaScript</option>
         </select>
       </div>
-      <textarea id="code-input" placeholder="Paste your buggy code here..."></textarea>
-      <button id="analyze-btn" onclick="analyzeCode()">
+      <textarea id="code-input" placeholder="Paste your code here... (Ctrl+Enter to run)"></textarea>
+      <button id="analyze-btn" onclick="startAnalysis()">
         <span id="btn-text">🔍 Analyze &amp; Debug</span>
         <span id="btn-spinner" class="spinner hidden"></span>
       </button>
     </section>
 
-    <!-- Agent Log -->
-    <section class="panel log-panel hidden" id="log-panel">
-      <div class="panel-header"><h2>🧠 Agent Reasoning Log</h2></div>
-      <div id="agent-log"></div>
+    <!-- Agent Pipeline -->
+    <section class="panel pipeline-panel hidden" id="pipeline-panel">
+      <div class="panel-header"><h2>🧠 Agent Reasoning</h2></div>
+
+      <div class="progress-track">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div id="agent-steps">
+
+        <div class="agent-step" id="step-planner" data-agent="planner">
+          <div class="step-header">
+            <div class="step-dot"></div>
+            <span class="step-name">Planner</span>
+            <span class="step-desc">Task routing &amp; plan</span>
+            <span class="step-badge hidden"></span>
+          </div>
+          <div class="step-body hidden">
+            <div class="step-stream" id="stream-planner"></div>
+          </div>
+        </div>
+
+        <div class="agent-step" id="step-analyzer" data-agent="analyzer">
+          <div class="step-header">
+            <div class="step-dot"></div>
+            <span class="step-name">Analyzer</span>
+            <span class="step-desc">AST + LLM bug scan</span>
+            <span class="step-badge hidden"></span>
+          </div>
+          <div class="step-body hidden">
+            <div class="step-stream" id="stream-analyzer"></div>
+          </div>
+        </div>
+
+        <div class="agent-step" id="step-fixer" data-agent="fixer">
+          <div class="step-header">
+            <div class="step-dot"></div>
+            <span class="step-name">Fixer</span>
+            <span class="step-desc">Patch generation</span>
+            <span class="step-badge hidden"></span>
+          </div>
+          <div class="step-body hidden">
+            <div class="step-stream" id="stream-fixer"></div>
+          </div>
+        </div>
+
+        <div class="agent-step" id="step-verifier" data-agent="verifier">
+          <div class="step-header">
+            <div class="step-dot"></div>
+            <span class="step-name">Verifier</span>
+            <span class="step-desc">Validate fix</span>
+            <span class="step-badge hidden"></span>
+          </div>
+          <div class="step-body hidden">
+            <div class="step-stream" id="stream-verifier"></div>
+          </div>
+        </div>
+
+      </div>
     </section>
 
     <!-- Results -->
@@ -50,6 +109,7 @@
       </div>
       <pre id="fixed-code"></pre>
     </section>
+
   </main>
 
   <script src="app.js"></script>
