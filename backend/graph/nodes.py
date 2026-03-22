@@ -5,7 +5,7 @@ from graph.context import emit
 from tools.ast_parser import get_ast_summary
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "llama3.1"
+MODEL = "llama3.1:latest"
 MAX_RETRIES = 2
 
 
