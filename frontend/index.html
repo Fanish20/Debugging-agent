@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Autonomous Debugging Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">🤖 DebugAgent</div>
+    <span class="badge">Powered by Llama 3.1</span>
+  </header>
+
+  <main>
+    <!-- Input Panel -->
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <h2>📝 Paste Your Code</h2>
+        <select id="language-select">
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript (coming soon)</option>
+        </select>
+      </div>
+      <textarea id="code-input" placeholder="Paste your buggy code here..."></textarea>
+      <button id="analyze-btn" onclick="analyzeCode()">
+        <span id="btn-text">🔍 Analyze &amp; Debug</span>
+        <span id="btn-spinner" class="spinner hidden"></span>
+      </button>
+    </section>
+
+    <!-- Agent Log -->
+    <section class="panel log-panel hidden" id="log-panel">
+      <div class="panel-header"><h2>🧠 Agent Reasoning Log</h2></div>
+      <div id="agent-log"></div>
+    </section>
+
+    <!-- Results -->
+    <section class="panel results-panel hidden" id="results-panel">
+      <div class="panel-header"><h2>🐛 Bugs Found</h2></div>
+      <div id="bugs-list"></div>
+
+      <div class="panel-header" style="margin-top:24px"><h2>💬 Explanation</h2></div>
+      <div id="explanation" class="explanation-box"></div>
+
+      <div class="panel-header" style="margin-top:24px">
+        <h2>✅ Fixed Code</h2>
+        <button class="copy-btn" onclick="copyFixed()">Copy</button>
+      </div>
+      <pre id="fixed-code"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

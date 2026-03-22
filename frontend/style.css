@@ -1,0 +1,231 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0f1117;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  background: #1a1d27;
+  border-bottom: 1px solid #2d3148;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #a78bfa;
+}
+
+.badge {
+  font-size: 0.72rem;
+  background: #2d1f5e;
+  color: #a78bfa;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid #4c3a8a;
+}
+
+main {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel {
+  background: #1a1d27;
+  border: 1px solid #2d3148;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.panel-header h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+textarea#code-input {
+  width: 100%;
+  height: 240px;
+  background: #0f1117;
+  border: 1px solid #2d3148;
+  border-radius: 8px;
+  padding: 14px;
+  color: #e2e8f0;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.88rem;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+textarea#code-input:focus {
+  border-color: #7c3aed;
+}
+
+select {
+  background: #0f1117;
+  border: 1px solid #2d3148;
+  color: #94a3b8;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+button#analyze-btn {
+  margin-top: 14px;
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+button#analyze-btn:hover { opacity: 0.88; }
+button#analyze-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Agent Log */
+#agent-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.log-entry {
+  font-size: 0.83rem;
+  font-family: monospace;
+  color: #64748b;
+  padding: 5px 10px;
+  background: #0f1117;
+  border-radius: 6px;
+  border-left: 3px solid #2d3148;
+  animation: fadeIn 0.3s ease;
+}
+
+.log-entry.active { color: #a78bfa; border-left-color: #7c3aed; }
+
+/* Bugs */
+.bug-card {
+  background: #0f1117;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-left: 4px solid #ef4444;
+  animation: fadeIn 0.3s ease;
+}
+
+.bug-card.medium { border-left-color: #f59e0b; }
+.bug-card.low    { border-left-color: #3b82f6; }
+
+.bug-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.bug-type {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ef4444;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bug-card.medium .bug-type { color: #f59e0b; }
+.bug-card.low    .bug-type { color: #3b82f6; }
+
+.bug-line {
+  font-size: 0.75rem;
+  color: #475569;
+  background: #1a1d27;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.bug-desc { font-size: 0.87rem; color: #94a3b8; }
+
+/* Explanation */
+.explanation-box {
+  background: #0f1117;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+
+/* Fixed code */
+pre#fixed-code {
+  background: #0f1117;
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.83rem;
+  color: #86efac;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.copy-btn {
+  font-size: 0.78rem;
+  padding: 4px 12px;
+  background: #2d3148;
+  color: #94a3b8;
+  border: 1px solid #3d4468;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: #3d4468; }
+
+.hidden { display: none !important; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.no-bugs {
+  text-align: center;
+  padding: 20px;
+  color: #22c55e;
+  font-size: 1rem;
+}   
